@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  @apply bg-paper text-ink antialiased font-sans;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(11, 95, 255, 0.18);
+}
+
+.section-pad {
+  @apply px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24 lg:px-12;
+}
+
+.glass {
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-full bg-blue px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply rounded-full border-2 border-blue px-6 py-3 text-sm font-bold text-blue transition-all hover:bg-blue hover:text-white active:scale-[0.98];
+  }
+
+  .btn-glow {
+    box-shadow: 0 8px 24px rgba(0, 178, 255, 0.35), 0 0 16px rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-compact {
+    @apply rounded-full bg-blue px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg active:scale-[0.98];
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold uppercase tracking-[0.3em];
+  }
+
+  .section-rule {
+    @apply mt-4 h-0.5 w-12 bg-blue/70;
+  }
+
+  /* Mobile Layout Tokens (<= 768px) */
+  .mobile-container {
+    @apply px-5 md:px-6;
+  }
+
+  .mobile-section-pad {
+    @apply py-6 md:py-10;
+  }
+
+  .mobile-card {
+    @apply rounded-xl border border-line bg-paper p-5 shadow-soft;
+  }
+
+  .mobile-text-fluid {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+  }
+
+  .mobile-heading-fluid {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .mobile-sticky-bar {
+    @apply fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-paper/95 backdrop-blur-md;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Hero section - ensure sticky bar doesn't overlap */
+  #hero {
+    scroll-margin-top: 4rem;
+  }
+
+  /* Hero responsive heights */
+  @media (min-width: 1024px) {
+    #hero {
+      height: clamp(680px, 84vh, 920px) !important;
+      min-height: 680px !important;
+      max-height: 920px !important;
+    }
+  }
+}
