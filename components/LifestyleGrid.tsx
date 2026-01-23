@@ -15,8 +15,8 @@ export const LifestyleGrid = () => (
               alt: "Seated row with straps visible"
             },
             {
-              src: "/images/herobgS1.png",
-              alt: "Detail hands, ring, and attachment"
+              src: "/images/anchor-strap-product.png",
+              alt: "ANCHOR wrist strap with carabiner and rope attachment"
             }
           ].map((image) => (
             <div key={image.src} className="aspect-[4/5] w-full overflow-hidden rounded-3xl border-2 border-gray-200 bg-white shadow-sm">

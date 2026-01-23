@@ -31,18 +31,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <CartProvider>
       <Header />
       <main>
-        {/* Debug banner - should always show if we get here */}
-        <div className="bg-yellow-200 border-4 border-yellow-600 p-6 text-center sticky top-0 z-50">
-          <p className="text-lg font-bold text-black">🔍 DEBUG: ProductPage Rendered</p>
-          <p className="text-sm text-black">Handle: <strong>{handle}</strong></p>
-          <p className="text-sm text-black">Product: <strong>{product ? product.title : "NULL"}</strong></p>
-          <p className="text-xs text-black mt-2">If you see this, the page is loading. ProductDisplay should be below.</p>
-        </div>
-        
         {product ? (
           <>
             <ProductDisplay product={product} />
-            <BuyModule product={product} />
             <StickyBuyBar product={product} />
           </>
         ) : (

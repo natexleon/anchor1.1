@@ -73,16 +73,16 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
   return (
     <section 
       id="buy" 
-      className="bg-white py-4 scroll-mt-20 md:bg-tint md:py-14"
+      className="bg-white py-2 scroll-mt-20 md:bg-tint md:py-14"
       style={{ scrollMarginTop: '5rem' }}
     >
-      <div className="mx-auto w-full max-w-[420px] px-5 sm:max-w-2xl sm:px-6 lg:max-w-6xl lg:px-8">
+      <div className="mx-auto w-full max-w-[420px] px-4 sm:max-w-2xl sm:px-6 lg:max-w-6xl lg:px-8">
         {/* Mobile: Single column layout */}
-        <div className="flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-10">
+        <div className="flex flex-col gap-2 md:grid md:grid-cols-2 md:gap-10">
           {/* Gallery - Full width on mobile */}
-          <div className="space-y-2 md:sticky md:top-24 md:self-start md:space-y-4">
-            {/* Main Product Image - Smaller aspect ratio on mobile */}
-            <div className="relative w-full aspect-[3/4] overflow-hidden rounded-2xl border-2 border-gray-100 bg-gray-50 shadow-lg md:aspect-[4/5] md:rounded-2xl">
+          <div className="space-y-1.5 md:sticky md:top-24 md:self-start md:space-y-4">
+            {/* Main Product Image - Shorter aspect ratio on mobile to fit screen */}
+            <div className="relative w-full aspect-square overflow-hidden rounded-xl border-2 border-gray-100 bg-gray-50 shadow-lg md:aspect-[4/5] md:rounded-2xl">
               {selectedImage ? (
                 <Image
                   src={selectedImage.url}
@@ -99,15 +99,15 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
               )}
             </div>
 
-            {/* Thumbnail Gallery - Smaller on mobile */}
+            {/* Thumbnail Gallery - Smaller on mobile, hidden if too many */}
             {product.images && product.images.length > 1 && (
-              <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide md:gap-3 md:overflow-x-visible md:pb-0">
+              <div className="flex gap-1 overflow-x-auto pb-0.5 scrollbar-hide md:gap-3 md:overflow-x-visible md:pb-0">
                 {product.images.map((image, index) => (
                   <button
                     key={image.id}
                     type="button"
                     onClick={() => setSelectedImageIndex(index)}
-                    className={`relative aspect-square w-16 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all md:w-18 ${
+                    className={`relative aspect-square w-12 flex-shrink-0 overflow-hidden rounded-md border-2 transition-all md:w-18 ${
                       selectedImageIndex === index
                         ? "border-blue shadow-md scale-105"
                         : "border-gray-200 opacity-70 hover:opacity-100 hover:border-blue/50"
@@ -118,7 +118,7 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
                       src={image.url}
                       alt={image.altText || `${product.title} - Image ${index + 1}`}
                       fill
-                      sizes="64px"
+                      sizes="48px"
                       className="object-cover"
                     />
                   </button>
@@ -129,48 +129,48 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
 
           {/* Product Info - Mobile optimized */}
           <div className="flex flex-col md:sticky md:top-24 md:self-start">
-            <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm md:rounded-2xl md:p-8">
+            <div className="rounded-xl border border-gray-200 bg-white p-2.5 shadow-sm md:rounded-2xl md:p-8">
               {/* Brand label */}
-              <p className="text-[8px] font-bold uppercase tracking-[0.4em] text-gray-400 md:text-[10px]">ANCHOR</p>
+              <p className="text-[7px] font-bold uppercase tracking-[0.3em] text-gray-400 md:text-[10px]">ANCHOR</p>
               
               {/* Product title - Smaller */}
-              <h1 className="mt-1 text-[clamp(18px,4.5vw,32px)] font-bold leading-tight tracking-tight text-gray-900 md:mt-3 md:text-2xl lg:text-3xl">
+              <h1 className="mt-0.5 text-[clamp(16px,4vw,32px)] font-bold leading-tight tracking-tight text-gray-900 md:mt-3 md:text-2xl lg:text-3xl">
                 {product.title}
               </h1>
               
               {/* Rating + Price Row - Smaller */}
-              <div className="mt-1.5 flex items-center justify-between md:mt-3">
-                <div className="flex items-center gap-1">
+              <div className="mt-1 flex items-center justify-between md:mt-3">
+                <div className="flex items-center gap-0.5">
                   <div className="flex text-yellow-400">
-                    <span className="text-[10px] md:text-sm">★★★★★</span>
+                    <span className="text-[9px] md:text-sm">★★★★★</span>
                   </div>
-                  <span className="text-[9px] font-medium text-gray-600 md:text-xs">(4.9)</span>
+                  <span className="text-[8px] font-medium text-gray-600 md:text-xs">(4.9)</span>
                 </div>
                 {price && (
-                  <p className="text-[clamp(16px,4vw,24px)] font-bold text-gray-900 md:text-xl lg:text-2xl">
+                  <p className="text-[clamp(18px,4.5vw,24px)] font-bold text-gray-900 md:text-xl lg:text-2xl">
                     {formatMoney(price.amount, price.currencyCode)}
                   </p>
                 )}
               </div>
 
               {/* 3 Benefit Bullets - Smaller fonts and tighter spacing */}
-              <div className="mt-3 space-y-1.5 border-t border-gray-100 pt-3 md:mt-6 md:space-y-3 md:pt-6">
-                <div className="flex items-start gap-1.5">
-                  <span className="mt-0.5 text-blue text-sm md:text-lg">•</span>
-                  <span className="text-[12px] leading-snug text-gray-700 md:text-[15px]">Train past grip failure on cables</span>
+              <div className="mt-2 space-y-1 border-t border-gray-100 pt-2 md:mt-6 md:space-y-3 md:pt-6">
+                <div className="flex items-start gap-1">
+                  <span className="mt-0.5 text-blue text-xs md:text-lg">•</span>
+                  <span className="text-[11px] leading-snug text-gray-700 md:text-[15px]">Train past grip failure on cables</span>
                 </div>
-                <div className="flex items-start gap-1.5">
-                  <span className="mt-0.5 text-blue text-sm md:text-lg">•</span>
-                  <span className="text-[12px] leading-snug text-gray-700 md:text-[15px]">Stable D-ring connection, no awkward wrapping</span>
+                <div className="flex items-start gap-1">
+                  <span className="mt-0.5 text-blue text-xs md:text-lg">•</span>
+                  <span className="text-[11px] leading-snug text-gray-700 md:text-[15px]">Stable D-ring connection, no awkward wrapping</span>
                 </div>
-                <div className="flex items-start gap-1.5">
-                  <span className="mt-0.5 text-blue text-sm md:text-lg">•</span>
-                  <span className="text-[12px] leading-snug text-gray-700 md:text-[15px]">Built for heavy training and high volume</span>
+                <div className="flex items-start gap-1">
+                  <span className="mt-0.5 text-blue text-xs md:text-lg">•</span>
+                  <span className="text-[11px] leading-snug text-gray-700 md:text-[15px]">Built for heavy training and high volume</span>
                 </div>
               </div>
 
               {/* Variant Selector */}
-              <div className="mt-2 border-t border-gray-100 pt-2 md:mt-6 md:pt-6">
+              <div className="mt-1.5 border-t border-gray-100 pt-1.5 md:mt-6 md:pt-6">
                 <VariantSelector
                   variants={product.variants}
                   selectedId={selectedVariantId}
@@ -179,20 +179,20 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
               </div>
 
               {/* Quantity Stepper */}
-              <div className="mt-2 space-y-0.5 md:mt-6 md:space-y-2">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.1em] text-gray-500 md:text-xs">Quantity</p>
+              <div className="mt-1.5 space-y-0.5 md:mt-6 md:space-y-2">
+                <p className="text-[7px] font-semibold uppercase tracking-[0.1em] text-gray-500 md:text-xs">Quantity</p>
                 <div className="w-fit">
                   <QuantityStepper quantity={quantity} onChange={setQuantity} />
                 </div>
               </div>
 
               {/* CTAs */}
-              <div className="mt-3 space-y-2 border-t border-gray-100 pt-3 md:mt-6 md:space-y-3 md:pt-6">
+              <div className="mt-2 space-y-1.5 border-t border-gray-100 pt-2 md:mt-6 md:space-y-3 md:pt-6">
                 <button
                   type="button"
                   onClick={handleAddToCart}
                   disabled={isLoading || !selectedVariantId}
-                  className="btn-primary w-full text-xs font-bold min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed md:text-base md:min-h-[52px]"
+                  className="btn-primary w-full text-xs font-bold min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed md:text-base md:min-h-[52px]"
                 >
                   ADD TO CART
                 </button>
@@ -209,27 +209,27 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
                   type="button"
                   onClick={handleBuyNow}
                   disabled={isLoading || !selectedVariantId}
-                  className="w-full text-center text-[10px] font-semibold text-blue underline underline-offset-2 disabled:opacity-50 md:hidden"
+                  className="w-full text-center text-[9px] font-semibold text-blue underline underline-offset-2 disabled:opacity-50 md:hidden"
                 >
                   Buy now
                 </button>
 
                 {/* Trust Row - Smaller */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2 text-[9px] text-gray-600 md:gap-4 md:pt-4 md:text-xs">
-                  <div className="flex items-center gap-1">
-                    <svg className="h-3 w-3 text-green-600 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="flex flex-wrap items-center gap-2 pt-1 text-[8px] text-gray-600 md:gap-4 md:pt-4 md:text-xs">
+                  <div className="flex items-center gap-0.5">
+                    <svg className="h-2.5 w-2.5 text-green-600 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
                     <span className="font-medium">Secure checkout</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <svg className="h-3 w-3 text-green-600 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="flex items-center gap-0.5">
+                    <svg className="h-2.5 w-2.5 text-green-600 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     <span className="font-medium">Fast shipping</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <svg className="h-3 w-3 text-green-600 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="flex items-center gap-0.5">
+                    <svg className="h-2.5 w-2.5 text-green-600 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                     <span className="font-medium">30-day returns</span>
@@ -237,23 +237,23 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
                 </div>
 
                 {/* Guarantee */}
-                <p className="text-[9px] font-semibold text-gray-900 pt-0.5 md:text-xs md:pt-2">
+                <p className="text-[8px] font-semibold text-gray-900 pt-0 md:text-xs md:pt-2">
                   ✓ 30-day performance guarantee
                 </p>
               </div>
 
-              {/* Accordions - Smaller */}
-              <div className="mt-3 space-y-0 border-t border-gray-100 pt-3 md:mt-8 md:space-y-1 md:pt-6">
+              {/* Accordions - Hidden on mobile by default, shown on desktop */}
+              <div className="hidden md:block mt-8 space-y-1 border-t border-gray-100 pt-6">
                 {accordionData.map((item) => (
-                  <div key={item.title} className="border-b border-gray-50 last:border-b-0 pb-2 last:pb-0 md:pb-4">
+                  <div key={item.title} className="border-b border-gray-50 last:border-b-0 pb-4">
                     <button
                       type="button"
                       onClick={() => toggleAccordion(item.title)}
-                      className="flex w-full items-center justify-between py-1.5 text-left md:py-3"
+                      className="flex w-full items-center justify-between py-3 text-left"
                     >
-                      <span className="text-[10px] font-semibold text-gray-900 md:text-sm">{item.title}</span>
+                      <span className="text-sm font-semibold text-gray-900">{item.title}</span>
                       <svg
-                        className={`h-3.5 w-3.5 text-gray-400 transition-transform md:h-5 md:w-5 ${
+                        className={`h-5 w-5 text-gray-400 transition-transform ${
                           openAccordion === item.title ? "rotate-180" : ""
                         }`}
                         fill="none"
@@ -264,7 +264,7 @@ export const ProductDisplay = ({ product }: ProductDisplayProps) => {
                       </svg>
                     </button>
                     {openAccordion === item.title && (
-                      <p className="pb-1 text-[10px] leading-relaxed text-gray-600 md:pb-2 md:text-sm">
+                      <p className="pb-2 text-sm leading-relaxed text-gray-600">
                         {item.content}
                       </p>
                     )}
